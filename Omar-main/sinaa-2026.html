@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZERGUI Omar — Performance Industrielle | SINAA 2026</title>
+  <meta name="description" content="Rencontré au salon SINAA 2026 (SAFEX Alger). Échangez avec ZERGUI Omar, Ingénieur Méthodes &amp; Manager de Production (+30% de capacité sans nouvelle machine)." />
+  <meta property="og:title" content="ZERGUI Omar — SINAA 2026 | Ingénieur Méthodes &amp; Manager de Production" />
+  <meta property="og:description" content="+30% de capacité sans nouvelle machine. 9 usines accompagnées, 20 ans d'expérience terrain (Algérie, Italie, Égypte, Inde)." />
+  <meta property="og:image" content="assets/q3t2ioUJ1u4J28YU_L_Vw.jpeg" />
+  <link rel="icon" type="image/jpeg" href="assets/q3t2ioUJ1u4J28YU_L_Vw.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #070d17;
+      --bg-elevated: #0c1524;
+      --bg-card: #101b2e;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f6fa;
+      --text-secondary: #9aa8be;
+      --text-muted: #6b7a94;
+      --accent-amber: #e67e22;
+      --accent-amber-soft: rgba(230, 126, 34, 0.14);
+      --accent-emerald: #1ea861;
+      --accent-emerald-hover: #22bd6d;
+      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+      --z-grain: 40;
+      --z-nav: 50;
+      --z-sticky-bar: 45;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Fixed subtle grain overlay (GPU-safe, pointer-events-none) */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-grain);
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient radial lighting */
+    .ambient-glow {
+      position: fixed;
+      top: -20vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110vw;
+      height: 70vh;
+      background:
+        radial-gradient(ellipse 50% 60% at 25% 25%, rgba(230, 126, 34, 0.12), transparent 70%),
+        radial-gradient(ellipse 45% 55% at 80% 20%, rgba(30, 168, 97, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Skip link for accessibility */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent-amber);
+      color: #070d17;
+      padding: 0.65rem 1.1rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      z-index: 100;
+      text-decoration: none;
+      transition: top 0.25s var(--ease-fluid);
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Layout Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2.5rem;
+      }
+    }
+
+    /* Floating Island Header */
+    .nav-wrapper {
+      position: sticky;
+      top: 1rem;
+      z-index: var(--z-nav);
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem;
+      margin-top: 1rem;
+    }
+
+    .floating-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      max-width: 960px;
+      padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+      border-radius: 9999px;
+      background: rgba(12, 21, 36, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 36px rgba(3, 7, 15, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .nav-brand-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand-event {
+      font-size: 0.7rem;
+      color: var(--accent-amber);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link-subtle {
+      display: none;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9999px;
+      transition: color 0.3s var(--ease-fluid), background-color 0.3s var(--ease-fluid);
+    }
+
+    .nav-link-subtle:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .nav-link-subtle {
+        display: inline-flex;
+      }
+    }
+
+    .nav-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-emerald);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border-radius: 9999px;
+      transition: transform 0.35s var(--ease-fluid), background-color 0.35s var(--ease-fluid);
+    }
+
+    .nav-cta-pill:hover {
+      background: var(--accent-emerald-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Double-Bezel (Doppelrand) Architecture */
+    .bezel-outer {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+      padding: 0.45rem;
+      border-radius: 2rem;
+      box-shadow: 0 24px 60px rgba(2, 6, 14, 0.55);
+    }
+
+    .bezel-inner {
+      background: var(--bg-card);
+      border-radius: calc(2rem - 0.45rem);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    /* Hero Section — Editorial Split */
+    .hero-section {
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .hero-section {
+        padding: 5rem 0 6rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 4rem;
+      }
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(230, 126, 34, 0.3);
+      color: #f4a261;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent-amber);
+      box-shadow: 0 0 0 0 rgba(230, 126, 34, 0.6);
+      animation: pulse-ring 2.2s var(--ease-fluid) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(230, 126, 34, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      text-wrap: balance;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .serif-accent {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      color: #f4a261;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 54ch;
+      line-height: 1.65;
+      text-wrap: pretty;
+      margin-bottom: 2rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Button-in-Button CTA Architecture */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      max-width: 480px;
+    }
+
+    .btn-island {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      padding: 0.65rem 0.65rem 0.65rem 1.45rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition:
+        transform 0.45s var(--ease-fluid),
+        background-color 0.45s var(--ease-fluid),
+        border-color 0.45s var(--ease-fluid),
+        box-shadow 0.45s var(--ease-fluid);
+    }
+
+    .btn-island:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #f4a261;
+      outline-offset: 3px;
+    }
+
+    .btn-island:active {
+      transform: scale(0.98);
+    }
+
+    .btn-island-primary {
+      background: var(--accent-emerald);
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(30, 168, 97, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-island-primary:hover {
+      background: var(--accent-emerald-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(30, 168, 97, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-island-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-island-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(244, 162, 97, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-label-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+    }
+
+    .btn-sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+
+    .btn-circle-icon {
+      flex-shrink: 0;
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.16);
+      transition: transform 0.45s var(--ease-fluid), background-color 0.45s var(--ease-fluid);
+    }
+
+    .btn-island-secondary .btn-circle-icon {
+      background: var(--accent-amber-soft);
+      color: #f4a261;
+    }
+
+    .btn-island:hover .btn-circle-icon {
+      transform: translate(2px, -1px) scale(1.06);
+    }
+
+    /* Secondary utility row (Copy phone + Portfolio link) */
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .copy-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 0.35rem 0;
+      transition: color 0.3s var(--ease-fluid);
+    }
+
+    .copy-phone-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .copy-feedback {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4ade80;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid);
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #f4a261;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: gap 0.35s var(--ease-fluid), color 0.35s var(--ease-fluid);
+    }
+
+    .text-link:hover {
+      gap: 0.65rem;
+      color: #f8be8b;
+    }
+
+    /* Video Bezel Card */
+    .video-bezel-inner {
+      position: relative;
+      background: #050911;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      max-height: 540px;
+      background: #050911;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .video-frame {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(12, 21, 36, 0.92);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .video-meta-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .video-meta-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .video-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #f4a261;
+      background: var(--accent-amber-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* Section Spacing */
+    .section-block {
+      padding: 5.5rem 0;
+    }
+
+    @media (min-width: 960px) {
+      .section-block {
+        padding: 7.5rem 0;
+      }
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f4a261;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      text-wrap: balance;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 58ch;
+    }
+
+    /* Asymmetrical Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+      .bento-main {
+        grid-column: span 7;
+      }
+      .bento-side {
+        grid-column: span 5;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    .card-pad {
+      padding: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .card-pad {
+        padding: 2.25rem;
+      }
+    }
+
+    /* Interactive Diagnostic Configurator */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.35rem 0 1.5rem;
+    }
+
+    .diag-chip {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition:
+        background-color 0.35s var(--ease-fluid),
+        border-color 0.35s var(--ease-fluid),
+        color 0.35s var(--ease-fluid),
+        transform 0.35s var(--ease-fluid);
+    }
+
+    .diag-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .diag-chip.is-active {
+      background: var(--accent-amber-soft);
+      border-color: rgba(230, 126, 34, 0.55);
+      color: #f8be8b;
+    }
+
+    .diag-chip:active {
+      transform: scale(0.97);
+    }
+
+    .wa-preview-box {
+      background: rgba(7, 13, 23, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: 1.15rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .wa-preview-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .wa-preview-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* KPI Metrics (Tabular Nums) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card-inner {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 600;
+      color: #f4a261;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 24ch;
+    }
+
+    /* Method 3-step strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-item {
+      padding: 1.35rem;
+      border-radius: 1.25rem;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #f4a261;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Portfolio Banner */
+    .portfolio-banner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      padding: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .portfolio-banner {
+        flex-direction: row;
+        align-items: center;
+        padding: 2.5rem 3rem;
+      }
+    }
+
+    .portfolio-cta-wrap {
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 2.5rem 0 6.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding: 3rem 0;
+      }
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Mobile Sticky Action Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      z-index: var(--z-sticky-bar);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem;
+      padding: 0.5rem;
+      border-radius: 9999px;
+      background: rgba(12, 21, 36, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent-emerald);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.78rem 1rem;
+      border-radius: 9999px;
+    }
+
+    .mobile-bar-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(230, 126, 34, 0.35);
+      color: #f4a261;
+      text-decoration: none;
+    }
+
+    /* Scroll Reveal (GPU-only transform + opacity) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-fluid), transform 0.8s var(--ease-fluid);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="nav-wrapper">
+    <nav class="floating-nav" aria-label="Navigation principale">
+      <a href="#" class="nav-brand">
+        <img src="assets/q3t2ioUJ1u4J28YU_L_Vw.jpeg" alt="Portrait de ZERGUI Omar" class="nav-avatar" />
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">ZERGUI Omar</span>
+          <span class="nav-brand-event">SINAA 2026 · SAFEX Alger</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="https://expert-manager-production.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-link-subtle">
+          9 Usines
+        </a>
+        <a href="tel:+213554916792" class="nav-link-subtle">
+          0554 91 67 92
+        </a>
+        <a id="nav-wa-btn" href="https://wa.me/213554916792?text=Bonjour%20M.%20ZERGUI%2C%20on%20s%27est%20rencontr%C3%A9%20%C3%A0%20SINAA%202026.%20Je%20souhaite%20%C3%A9changer%20avec%20vous%20au%20sujet%20de%20notre%20production." class="nav-cta-pill">
+          <span>WhatsApp</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content" class="container">
+    <!-- Hero Editorial Split -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="reveal is-visible">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>SINAA 2026 · SAFEX Alger · Rencontre Salon</span>
+          </div>
+
+          <h1 class="hero-title">
+            Votre usine perd de la capacité <span class="serif-accent">chaque jour</span> sans le savoir.
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>ZERGUI Omar</strong> — Ingénieur Méthodes &amp; Manager de Production.
+            Je vous montre directement sur le terrain, avec vos équipes et sur vos <strong>machines actuelles</strong>, où vous perdez du temps et de la marge. Pas de théorie.
+          </p>
+
+          <div class="cta-stack">
+            <a id="hero-wa-btn" class="btn-island btn-island-primary" href="https://wa.me/213554916792?text=Bonjour%20M.%20ZERGUI%2C%20on%20s%27est%20rencontr%C3%A9%20%C3%A0%20SINAA%202026.%20Je%20souhaite%20%C3%A9changer%20avec%20vous%20au%20sujet%20de%20notre%20production.">
+              <span class="btn-label-group">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>
+                  Échanger sur WhatsApp
+                  <span class="btn-sub">Réponse directe · Sans engagement</span>
+                </span>
+              </span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </span>
+            </a>
+
+            <a class="btn-island btn-island-secondary" href="tel:+213554916792">
+              <span class="btn-label-group">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>
+                  Appeler ZERGUI Omar
+                  <span class="btn-sub">Ligne directe : 0554 91 67 92</span>
+                </span>
+              </span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="utility-row">
+            <button type="button" class="copy-phone-btn" id="copy-phone-btn" aria-label="Copier le numéro 0554 91 67 92">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copier 0554 91 67 92</span>
+              <span class="copy-feedback" id="copy-feedback">Copié</span>
+            </button>
+
+            <a href="https://expert-manager-production.netlify.app" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>Voir mes réalisations en 9 usines</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Double-Bezel Video Showcase -->
+        <div class="bezel-outer reveal">
+          <div class="bezel-inner video-bezel-inner">
+            <div class="video-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/q3t2ioUJ1u4J28YU_L_Vw.jpeg"
+                aria-label="Présentation vidéo de ZERGUI Omar pour SINAA 2026"
+              >
+                <source src="WhatsApp Video 2026-11-30 at 10.30.32 PM.mp4" type="video/mp4" />
+                Votre navigateur ne prend pas en charge la lecture vidéo.
+              </video>
+            </div>
+            <div class="video-caption-bar">
+              <div>
+                <div class="video-meta-title">Message terrain — SINAA 2026</div>
+                <div class="video-meta-sub">Méthodes &amp; Performance Industrielle</div>
+              </div>
+              <span class="video-badge">00:30 · HD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnostic Interactive Bento Section -->
+    <section class="section-block">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Approche terrain · Zéro théorie</div>
+        <h2 class="section-title">Ciblez votre priorité avant notre échange sur site.</h2>
+        <p class="section-desc">
+          Je travaille directement sur vos lignes, avec vos opérateurs et vos équipements existants. Sélectionnez votre point de blocage principal pour préparer votre message WhatsApp.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Left Main Bezel: Interactive Priority Selector -->
+        <div class="bento-main bezel-outer reveal">
+          <div class="bezel-inner card-pad">
+            <h3 style="font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;">
+              Quel est votre enjeu n°1 en usine ?
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.35rem;">
+              Cliquez sur un axe pour personnaliser automatiquement votre message WhatsApp.
+            </p>
+
+            <div class="chip-grid" role="group" aria-label="Priorités de production">
+              <button type="button" class="diag-chip is-active" data-topic="augmenter la capacité de production (+30% sans investissement machine)">
+                Capacité &amp; Goulots
+              </button>
+              <button type="button" class="diag-chip" data-topic="réduire les arrêts machines et améliorer le TRS">
+                Arrêts machines / TRS
+              </button>
+              <button type="button" class="diag-chip" data-topic="équilibrer les postes et réduire les temps morts">
+                Équilibrage de ligne
+              </button>
+              <button type="button" class="diag-chip" data-topic="diminuer les rebuts et stabiliser la qualité">
+                Rebuts &amp; Qualité
+              </button>
+              <button type="button" class="diag-chip" data-topic="optimiser l'organisation globale de la production">
+                Organisation globale
+              </button>
+            </div>
+
+            <div class="wa-preview-box">
+              <div class="wa-preview-label">Aperçu du message WhatsApp prêt à envoyer</div>
+              <p class="wa-preview-text" id="wa-preview-text">
+                Bonjour M. ZERGUI, on s'est rencontré à SINAA 2026. Je souhaite échanger avec vous pour notre usine, avec pour priorité : augmenter la capacité de production (+30% sans investissement machine).
+              </p>
+            </div>
+
+            <a id="bento-wa-btn" class="btn-island btn-island-primary" href="https://wa.me/213554916792?text=Bonjour%20M.%20ZERGUI%2C%20on%20s%27est%20rencontr%C3%A9%20%C3%A0%20SINAA%202026.%20Je%20souhaite%20%C3%A9changer%20avec%20vous%20pour%20notre%20usine%2C%20avec%20pour%20priorit%C3%A9%20%3A%20augmenter%20la%20capacit%C3%A9%20de%20production%20(%2B30%25%20sans%20investissement%20machine).">
+              <span class="btn-label-group">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+                <span>Envoyer cette demande sur WhatsApp</span>
+              </span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </span>
+            </a>
+
+            <div class="steps-grid">
+              <div class="step-item">
+                <div class="step-num">01 · TERRAIN</div>
+                <div class="step-title">Observation directe</div>
+                <div class="step-desc">Au pied de vos machines pour repérer les pertes invisibles.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">02 · CHIFFRES</div>
+                <div class="step-title">Gains mesurables</div>
+                <div class="step-desc">Identification claire des goulots, cadences et micro-arrêts.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">03 · ACTION</div>
+                <div class="step-title">Plan immédiat</div>
+                <div class="step-desc">Actions concrètes applicables dès le lendemain par vos équipes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 3 KPI Bezels -->
+        <div class="bento-side">
+          <div class="bezel-outer reveal">
+            <div class="bezel-inner kpi-card-inner">
+              <span class="kpi-value">+30%</span>
+              <span class="kpi-label">De capacité récupérée sans acheter de nouvelle machine</span>
+            </div>
+          </div>
+
+          <div class="bezel-outer reveal">
+            <div class="bezel-inner kpi-card-inner">
+              <span class="kpi-value">09</span>
+              <span class="kpi-label">Usines accompagnées avec résultats documentés</span>
+            </div>
+          </div>
+
+          <div class="bezel-outer reveal">
+            <div class="bezel-inner kpi-card-inner">
+              <span class="kpi-value">20 ans</span>
+              <span class="kpi-label">Expérience industrielle : Algérie · Italie · Égypte · Inde</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Link Banner -->
+    <section class="section-block" style="padding-top: 1rem;">
+      <div class="bezel-outer reveal">
+        <div class="bezel-inner portfolio-banner">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 0.4rem;">Preuves &amp; Études de cas</div>
+            <h2 style="font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.4rem;">
+              Consultez mes réalisations concrètes en 9 usines
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 52ch;">
+              Découvrez les projets menés, les méthodes appliquées et les gains de productivité obtenus sur le terrain.
+            </p>
+          </div>
+          <div class="portfolio-cta-wrap">
+            <a class="btn-island btn-island-secondary" href="https://expert-manager-production.netlify.app" target="_blank" rel="noopener noreferrer" style="width: auto;">
+              <span class="btn-label-group">
+                <span>Voir mes réalisations</span>
+              </span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">Méthodes &amp; Performance Industrielle</strong> — ZERGUI Omar
+      </div>
+      <div>
+        SINAA 2026 · SAFEX Alger · <a href="tel:+213554916792" style="color: var(--text-secondary); text-decoration: none;">0554 91 67 92</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Conversion Bar -->
+  <div class="mobile-sticky-bar" role="region" aria-label="Actions rapides">
+    <a id="sticky-wa-btn" href="https://wa.me/213554916792?text=Bonjour%20M.%20ZERGUI%2C%20on%20s%27est%20rencontr%C3%A9%20%C3%A0%20SINAA%202026.%20Je%20souhaite%20%C3%A9changer%20avec%20vous%20au%20sujet%20de%20notre%20production." class="mobile-bar-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span>Échanger · WhatsApp</span>
+    </a>
+    <a href="tel:+213554916792" class="mobile-bar-call" aria-label="Appeler ZERGUI Omar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const phone = "213554916792";
+      const chips = document.querySelectorAll(".diag-chip");
+      const previewText = document.getElementById("wa-preview-text");
+      const waTargets = [
+        document.getElementById("bento-wa-btn"),
+        document.getElementById("hero-wa-btn"),
+        document.getElementById("nav-wa-btn"),
+        document.getElementById("sticky-wa-btn")
+      ];
+
+      function updateWhatsAppMessage(topic) {
+        const msg =
+          "Bonjour M. ZERGUI, on s'est rencontré à SINAA 2026. Je souhaite échanger avec vous pour notre usine, avec pour priorité : " +
+          topic +
+          ".";
+        if (previewText) {
+          previewText.textContent = msg;
+        }
+        const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+        waTargets.forEach((el) => {
+          if (el) el.setAttribute("href", url);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("is-active"));
+          chip.classList.add("is-active");
+          const topic = chip.getAttribute("data-topic") || "optimiser notre production";
+          updateWhatsAppMessage(topic);
+        });
+      });
+
+      // Copy phone number with inline feedback
+      const copyBtn = document.getElementById("copy-phone-btn");
+      const copyFeedback = document.getElementById("copy-feedback");
+      if (copyBtn && copyFeedback) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("0554916792");
+            copyFeedback.classList.add("visible");
+            setTimeout(() => copyFeedback.classList.remove("visible"), 2000);
+          } catch (_) {
+            // Fallback: silently ignore if clipboard blocked
+          }
+        });
+      }
+
+      // IntersectionObserver scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
